@@ -1,0 +1,42 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="750" height="576" viewBox="0 0 750 576" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 12">
+<g id="Polygon 3" filter="url(#filter0_f_0_4)">
+<path d="M460 288L115 537.415L115 38.5847L460 288Z" fill="url(#paint0_linear_0_4)"/>
+</g>
+<g id="Polygon 2" filter="url(#filter1_f_0_4)">
+<path d="M621 229L331.5 427.32L331.5 30.6802L621 229Z" fill="url(#paint1_linear_0_4)"/>
+</g>
+<g id="Polygon 1" filter="url(#filter2_f_0_4)">
+<path d="M730 184L479.5 343.349L479.5 24.6513L730 184Z" fill="url(#paint2_linear_0_4)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="95" y="18.5847" width="385" height="538.831" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<filter id="filter1_f_0_4" x="311.5" y="10.6802" width="329.5" height="436.64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<filter id="filter2_f_0_4" x="459.5" y="4.65132" width="290.5" height="358.697" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<linearGradient id="paint0_linear_0_4" x1="460" y1="288" x2="1.79287e-05" y2="288" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C5E1FF"/>
+<stop offset="1" stop-color="#C5E1FF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="621" y1="229" x2="235" y2="229" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C5E1FF"/>
+<stop offset="1" stop-color="#C5E1FF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_4" x1="730" y1="184" x2="396" y2="184" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C5E1FF"/>
+<stop offset="1" stop-color="#C5E1FF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

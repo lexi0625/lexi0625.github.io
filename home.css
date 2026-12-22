@@ -1,0 +1,105 @@
+/* Landing-only tokens. Project pages retain their existing palette. */
+.home {
+  --paper: oklch(1 0 0);
+  --ink: oklch(.25 .013 155);
+  --muted: oklch(.45 .015 155);
+  --accent: oklch(.43 .055 155);
+  --rule: oklch(.25 .013 155 / .16);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-anchor: none;
+}
+.home .pink { --sheet-color: oklch(.9 .027 155); }
+.home .orange { --sheet-color: oklch(.9 .025 250); }
+.home .yellow { --sheet-color: oklch(.92 .031 85); }
+.home .site-header, .home .welcome { background: var(--paper); }
+.home .welcome > .eyebrow { padding-right: 0; }
+.home .welcome h1 { color: var(--ink); font-weight: 400; text-shadow: none; }
+.home .intro-description { color: var(--muted); }
+.home .intro-name { font-size: 13px; margin-bottom: 14px; }
+.home .intro-description { max-width: 36ch; line-height: 1.75; }
+.home .languages button { min-height: 44px; min-width: 44px; }
+.home .languages { gap: 12px; }
+.home .main-nav a { padding-block: 12px; }
+.home .welcome-bottom a { min-height: 44px; }
+.home .scroll-cue { transition: transform 180ms var(--ease-out); }
+.home :is(.project-number, .muted, .small-label, .sheet-footer) { color: var(--muted); }
+.home .sheet-story > p:not(.small-label) { color: var(--ink); }
+.home :is(a, button) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.home :is(.tab-open, .project-link):active { opacity: .65; }
+.home .project-link { min-height: 44px; margin-top: 0; align-items: center; }
+.home .link-square { transition: transform 160ms var(--ease-out); }
+.home .project-number { min-width: 2ch; }
+.home .tab-open { min-height: 44px; }
+.home :is(a, button):focus-visible { outline-color: var(--ink); }
+
+/* Accessible HTML remains underneath; the canvas is a decorative enhancement. */
+.ink-title { position: relative; min-width: 0; }
+.ink-line { display: block; white-space: nowrap; }
+.ink-canvas { display: none; position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); pointer-events: none; }
+.ink-ready .ink-canvas { display: block; }
+.ink-credit { display: block; font-size: 10px; margin-top: 8px; }
+
+/* A stationary hit area wraps the lifting visual surface. */
+.home .project-sheet { background: transparent; box-shadow: none; padding: 0; }
+.sheet-surface { min-height: inherit; padding: 24px var(--gutter); background: var(--sheet-color); box-shadow: 0 -4px 20px oklch(.25 .013 155 / .09), 0 -1px 3px oklch(.25 .013 155 / .05); }
+html.deck-ready { scroll-behavior: auto; }
+.deck-ready .home .project-sheet { padding: 0; overflow: visible; translate: none; transition: none; }
+.deck-ready .sheet-surface { height: 100%; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--gutter) 20px; overflow: hidden; transform: translateY(0); transition: transform 200ms var(--ease-out); }
+.deck-ready .home .sheet-heading { align-items: start; padding-top: 2px; }
+.deck-ready .home .sheet-discipline { padding-top: 11px; }
+.deck-ready .home .sheet-discipline br, .deck-ready .home .sheet-discipline .muted { display: none; }
+.deck-ready .home .project-sheet[data-expanded] .sheet-discipline br { display: initial; }
+.deck-ready .home .project-sheet[data-expanded] .sheet-discipline .muted { display: inline; }
+.deck-ready .home .sheet-heading h2 { font-size: min(clamp(26px, 2.9vw, 44px), calc(var(--tab-step) * .66)); line-height: 1.1; }
+.deck-ready .home .sheet-content { padding-bottom: 2px; }
+.deck-ready .home .sheet-story { padding-top: 0; }
+.deck-ready .home .sheet-footer { margin-top: 16px; }
+.deck-ready .home .deck-end { opacity: 0; transition: opacity 160ms ease-out; }
+.deck-finished .home .deck-end { opacity: 1; }
+.deck-ready .home .sheet-footer:not(.deck-end) { display: none; }
+.home .tab-open:focus-visible { outline-offset: 1px; }
+.home .sheet-heading .project-link:focus-visible { outline-offset: 1px; }
+.deck-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .deck-opening .project-sheet[data-hover] .sheet-surface { transform: translateY(-8px); }
+  .home .tab-open:hover { color: var(--accent); }
+}
+@media (max-width: 1050px) {
+  .home .welcome-main { gap: 40px; }
+}
+@media (max-width: 720px) {
+  .home .site-header { padding-block: 16px; }
+  .home .languages { gap: 8px; }
+  .home .site-header { gap: 12px; }
+  .home .welcome > .eyebrow { padding-right: 0; }
+  .home .welcome-main { gap: 28px; }
+  .home .intro-name { font-size: 12px; }
+  .home .intro-description { max-width: 42ch; }
+  .home .sheet-surface { padding: 20px var(--gutter); }
+  .deck-ready .home .sheet-surface { padding: 0 var(--gutter) 18px; }
+  .deck-ready .home .sheet-heading { padding-top: 0; }
+  .deck-ready .home .project-link { font-size: 11px; }
+  .deck-ready .home .sheet-content { gap: 18px; }
+  .home .welcome-bottom > span { font-variant-numeric: tabular-nums; }
+}
+@media (max-width: 360px) {
+  .home .wordmark { font-size: 18px; letter-spacing: -.8px; gap: 7px; }
+  .home .languages { gap: 3px; }
+  .home .site-header { gap: 8px; }
+}
+/* Short viewports use normal document flow, with every word reachable. */
+.deck-flow .home .welcome-main { padding-block: 44px; }
+.deck-flow .home .project-sheet { position: relative; top: auto; min-height: 0; }
+.deck-flow .home .sheet-surface { padding-block: 28px; }
+.deck-flow .home .sheet-heading { margin-bottom: 24px; }
+.deck-flow .home .sheet-footer:not(.deck-end) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ink-ready .ink-canvas { display: none; }
+  .deck-ready .sheet-surface, .home .scroll-cue, .home .link-square { transform: none !important; transition: none; }
+}
+@media (forced-colors: active) {
+  .ink-ready .ink-canvas { display: none; }
+  .home .sheet-surface { border-top: 1px solid CanvasText; background: Canvas; }
+}

@@ -1,0 +1,147 @@
+{
+  "fileKey": "Xn2wUB2mirJ7xLa0WPJ6K2",
+  "scope": "Only the portfolio frames named 1–6 and 8. No frame named 7 was present. Unnumbered reference images are excluded.",
+  "assets": [
+    {
+      "frame": "1",
+      "nodeId": "49:275",
+      "file": "f51c9.png"
+    },
+    {
+      "frame": "1",
+      "nodeId": "49:275",
+      "file": "baae8.svg"
+    },
+    {
+      "frame": "2",
+      "nodeId": "51:275",
+      "file": "895ef.png"
+    },
+    {
+      "frame": "2",
+      "nodeId": "51:275",
+      "file": "0c19d.png"
+    },
+    {
+      "frame": "2",
+      "nodeId": "51:275",
+      "file": "d2dbd.png"
+    },
+    {
+      "frame": "2",
+      "nodeId": "51:275",
+      "file": "f95f8.svg"
+    },
+    {
+      "frame": "2",
+      "nodeId": "51:275",
+      "file": "f4386.svg"
+    },
+    {
+      "frame": "3",
+      "nodeId": "51:276",
+      "file": "4a4c4.svg"
+    },
+    {
+      "frame": "4",
+      "nodeId": "51:277",
+      "file": "c803a.png"
+    },
+    {
+      "frame": "4",
+      "nodeId": "51:277",
+      "file": "dceba.png"
+    },
+    {
+      "frame": "4",
+      "nodeId": "51:277",
+      "file": "c7d7f.jpg"
+    },
+    {
+      "frame": "4",
+      "nodeId": "51:277",
+      "file": "aefa7.png"
+    },
+    {
+      "frame": "4",
+      "nodeId": "51:277",
+      "file": "e3fad.svg"
+    },
+    {
+      "frame": "4",
+      "nodeId": "51:277",
+      "file": "49d15.svg"
+    },
+    {
+      "frame": "4",
+      "nodeId": "51:277",
+      "file": "6f368.svg"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "07c01.jpg"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "059d0.png"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "1ddca.png"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "950ea.png"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "8f7e8.png"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "1a0ae.svg"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "dda3e.svg"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "9288d.svg"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "ca3a4.svg"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "a3143.svg"
+    },
+    {
+      "frame": "5",
+      "nodeId": "51:278",
+      "file": "7ad71.svg"
+    },
+    {
+      "frame": "6",
+      "nodeId": "61:301",
+      "file": "07b54.png"
+    },
+    {
+      "frame": "8",
+      "nodeId": "61:305",
+      "file": "b9a10.png"
+    }
+  ],
+  "video": "The prototype walkthrough from the user-supplied local robotaxi-onboarding.html reference."
+}
