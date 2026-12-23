@@ -2,40 +2,39 @@
  * Susie S.Y. Li, “Liquid type” (2026-10), susiesyli.com/infinite-play
  * https://openprocessing.org/@susiesyli/3032811
  * After Antonin Waterkeyn's metaball typography, antonin.work (2026-06).
- * Native WebGL adaptation: bilingual DOM title, no p5 dependency, restrained ink,
- * a <5s introduction, then pointer-driven heat. Static HTML is always available.
+ * Native WebGL adaptation: bilingual DOM introduction, no p5 dependency,
+ * one drifting heat point that follows the real pointer on hover.
  */
 (() => {
-  const title = document.querySelector('.ink-title');
-  if (!title) return;
-  const canvas = title.querySelector('canvas');
+  const intro = document.querySelector('.ink-intro');
+  if (!intro) return;
+  const canvas = intro.querySelector('canvas');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
-  const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:false, powerPreference:'low-power'});
+  const gl = canvas.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false, depth:false, powerPreference:'low-power'});
   if (!gl) return;
   const vertex = `attribute vec2 aPosition; varying vec2 vUv;
     void main(){vUv=vec2(aPosition.x*.5+.5,.5-aPosition.y*.5);gl_Position=vec4(aPosition,0.,1.);}`;
   const fragment = `precision highp float;
     varying vec2 vUv;
-    uniform sampler2D uThin,uSmall,uBig;
+    uniform sampler2D uSmall,uBig;
     uniform vec2 uRes;
-    uniform vec3 uPts[4];
-    uniform float uStrength[4];
-    uniform vec3 uColors[4];
+    uniform vec3 uPoint;
+    uniform float uStrength;
+    uniform vec3 uColors[3];
+    uniform vec2 uGradientAxis;
+    uniform float uBleed;
     void main(){
       vec2 px=vUv*uRes;
-      float heat=0.;vec3 color=vec3(0.);
-      for(int i=0;i<4;i++){
-        vec2 d=(px-uPts[i].xy)/uPts[i].z;
-        float k=uStrength[i]*exp(-dot(d,d));
-        heat+=k;color+=uColors[i]*k;
-      }
-      color/=max(heat,.0001);heat=clamp(heat,0.,1.);
-      float field=mix(texture2D(uSmall,vUv).r,texture2D(uBig,vUv).r,heat*.45);
-      float level=mix(1.15,.29,heat);
+      vec2 delta=(px-uPoint.xy)/uPoint.z;
+      float heat=clamp(uStrength*exp(-dot(delta,delta)),0.,1.);
+      float span=dot(uRes,abs(uGradientAxis));
+      float progress=clamp(.5+dot(px-uRes*.5,uGradientAxis)/span,0.,1.);
+      vec3 color=progress<.5 ? mix(uColors[0],uColors[1],progress*2.) : mix(uColors[1],uColors[2],progress*2.-1.);
+      float field=mix(texture2D(uSmall,vUv).r,texture2D(uBig,vUv).r,heat*uBleed);
+      float level=mix(1.12,mix(.39,.18,uBleed),heat);
       float melt=smoothstep(level-.024,level+.024,field);
-      vec3 paper=mix(vec3(1.),vec3(.114,.145,.125),texture2D(uThin,vUv).r);
-      gl_FragColor=vec4(mix(paper,color,melt),1.);
+      gl_FragColor=vec4(color*melt,melt);
     }`;
   function compile(type, source) {
     const shader = gl.createShader(type);
@@ -56,8 +55,9 @@
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
   const position = gl.getAttribLocation(program, 'aPosition');
   gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-  const uniforms = Object.fromEntries(['uRes','uPts[0]','uStrength[0]','uColors[0]'].map(name=>[name,gl.getUniformLocation(program,name)]));
-  const textures = ['uThin','uSmall','uBig'].map((name,i)=>{
+  const uniformNames = ['uRes','uPoint','uStrength','uColors[0]','uGradientAxis','uBleed'];
+  const uniforms = Object.fromEntries(uniformNames.map(name=>[name,gl.getUniformLocation(program,name)]));
+  const textures = ['uSmall','uBig'].map((name,i)=>{
     const texture=gl.createTexture();
     gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
@@ -68,11 +68,70 @@
     return texture;
   });
   let width=0,height=0,frame=0,resizeFrame=0,visible=true,ready=false;
-  let pointerInside=false,presence=0,x=0,y=0,targetX=0,targetY=0,lastTime=0;
-  const began=performance.now();
+  let pointerInside = false, touchPulse = 0, lastTime = 0, previewUntil = 0;
+  let x = 0, y = 0, pointerX = 0, pointerY = 0;
+  let textBounds;
+  let settings = {enabled:true, strength:.59, radius:99, bleed:.45, palette:'magnilink'};
   const padding=24;
-  const colors=new Float32Array([.18,.34,.25, .24,.34,.48, .51,.38,.19, .18,.34,.25]);
-  const points=new Float32Array(12), strengths=new Float32Array(4);
+  const palette = [...document.querySelectorAll('.project-sheet')].map(sheet => {
+    const swatch = document.createElement('canvas');
+    swatch.width = swatch.height = 1;
+    const sample = swatch.getContext('2d');
+    sample.fillStyle = getComputedStyle(sheet).getPropertyValue('--sheet-ink').trim();
+    sample.fillRect(0, 0, 1, 1);
+    const [r,g,b] = sample.getImageData(0, 0, 1, 1).data;
+    return {id:sheet.id, rgb:[r/255,g/255,b/255]};
+  });
+  const colors=new Float32Array(9);
+
+  function setPalette() {
+    const custom = settings.palette === 'custom';
+    if (custom) {
+      settings.colors.forEach((hex, index) => {
+        const rgb = [1, 3, 5].map(start => parseInt(hex.slice(start, start + 2), 16) / 255);
+        colors.set(rgb, index * 3);
+      });
+    } else {
+      const selected = palette.find(swatch => swatch.id === settings.palette);
+      palette.forEach((swatch, index) => colors.set((selected ?? swatch).rgb, index * 3));
+    }
+    const radians = custom ? settings.angle * Math.PI / 180 : Math.PI / 2;
+    gl.uniform2f(uniforms.uGradientAxis, Math.sin(radians), -Math.cos(radians));
+    gl.uniform1f(uniforms.uBleed, settings.bleed);
+    gl.uniform3fv(uniforms['uColors[0]'], colors);
+  }
+
+  // Read the browser's actual wrapped lines, including Chinese and mixed-script rows.
+  function readLines(bounds) {
+    const lines = [];
+    const range = document.createRange();
+    intro.querySelectorAll('[data-ink-text]').forEach(element => {
+      if (!element.getClientRects().length) return;
+      const style = getComputedStyle(element);
+      const size = parseFloat(style.fontSize);
+      const font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const spacing = parseFloat(style.letterSpacing) || 0;
+      const node = element.firstChild;
+      let offset = 0;
+      let line;
+      for (const character of node.textContent) {
+        range.setStart(node, offset);
+        offset += character.length;
+        range.setEnd(node, offset);
+        const box = range.getBoundingClientRect();
+        if (!box.width) continue;
+        const top = box.top - bounds.top + padding;
+        const left = box.left - bounds.left + padding;
+        if (!line || Math.abs(top - line.top) > 1) {
+          line = {text:'', left, top, width:0, font, size, spacing};
+          lines.push(line);
+        }
+        line.text += character;
+        line.width = left + box.width - line.left;
+      }
+    });
+    return lines;
+  }
 
   // Running-sum box blurs retain floating-point gradients before normalisation,
   // following the original sketch, avoiding threshold banding in the liquid edge.
@@ -95,15 +154,17 @@
     const ctx=mask.getContext('2d',{willReadFrequently:true});
     ctx.fillStyle='black';ctx.fillRect(0,0,mask.width,mask.height);
     ctx.scale(scale,scale);ctx.fillStyle='white';ctx.textBaseline='alphabetic';
-    lines.forEach(({text,left,top,font,size,leading,spacing})=>{
+    lines.forEach(({text,left,top,width:lineWidth,font,size,spacing})=>{
       ctx.font=font;
       ctx.letterSpacing=`${spacing}px`;
       const metrics=ctx.measureText(text);
       const ascent=metrics.fontBoundingBoxAscent ?? size*.9;
-      const descent=metrics.fontBoundingBoxDescent ?? size*.2;
-      ctx.fillText(text,left,top+(leading-ascent-descent)/2+ascent);
+      ctx.save();
+      ctx.translate(left, top + ascent);
+      ctx.scale(lineWidth / metrics.width, 1);
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
     });
-    if(!sigma)return mask;
     const pixels=ctx.getImageData(0,0,mask.width,mask.height);
     let field=new Float32Array(mask.width*mask.height);
     for(let i=0;i<field.length;i++)field[i]=pixels.data[i*4];
@@ -123,78 +184,119 @@
   }
   function build() {
     resizeFrame=0;
-    if(reduce.matches||forced.matches||gl.isContextLost()) { title.classList.remove('ink-ready'); return; }
-    title.classList.remove('ink-ready');
-    const rect=title.getBoundingClientRect();
+    if(!settings.enabled||reduce.matches||forced.matches||gl.isContextLost()) { intro.classList.remove('ink-ready'); return; }
+    cancelAnimationFrame(frame);
+    frame=0;
+    const rect=intro.getBoundingClientRect();
     width=rect.width+padding*2;height=rect.height+padding*2;
     if(width<50||height<50)return;
-    const lines=[...title.querySelectorAll('.ink-line')].filter(line=>line.getClientRects().length).map(line=>{
-      const box=line.getBoundingClientRect(),style=getComputedStyle(line);
-      return {text:line.textContent,left:box.left-rect.left+padding,top:box.top-rect.top+padding,
-        font:`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,size:parseFloat(style.fontSize),
-        leading:parseFloat(style.lineHeight),spacing:parseFloat(style.letterSpacing)||0};
-    });
+    const lines=readLines(rect);
     if(!lines.length)return;
+    textBounds = {
+      left: Math.min(...lines.map(line => line.left)),
+      right: Math.max(...lines.map(line => line.left + line.width)),
+      top: Math.min(...lines.map(line => line.top + line.size * .55)),
+      bottom: Math.max(...lines.map(line => line.top + line.size * .7)),
+    };
     const density=Math.min(devicePixelRatio||1,1.75,1600/width,900/height);
     canvas.width=Math.round(width*density);canvas.height=Math.round(height*density);
     gl.viewport(0,0,canvas.width,canvas.height);
-    const size=lines[0].size;
-    [makeMask(density,0,lines),makeMask(.6,size*.055,lines),makeMask(.3,size*.22,lines)].forEach((mask,i)=>{
+    const size=Math.max(...lines.map(line=>line.size));
+    [makeMask(1.25,size*.07,lines),makeMask(1,size*.18,lines)].forEach((mask,i)=>{
       gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i]);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mask);
     });
     gl.uniform2f(uniforms.uRes,width,height);
-    gl.uniform3fv(uniforms['uColors[0]'],colors);
-    x=targetX=width*.55;y=targetY=height*.5;
+    setPalette();
+    x = (textBounds.left + textBounds.right) / 2;
+    y = (textBounds.top + textBounds.bottom) / 2;
+    lastTime = 0;
     ready=true;
     draw(performance.now());
-    title.classList.add('ink-ready');
+    intro.classList.add('ink-ready');
   }
   function allowed() {
-    return ready&&visible&&!document.hidden&&!reduce.matches&&!forced.matches&&!gl.isContextLost()
-      &&(!document.documentElement.classList.contains('deck-ready')||document.documentElement.classList.contains('deck-opening'));
+    return ready&&settings.enabled&&settings.strength>0&&visible&&!document.hidden&&!reduce.matches&&!forced.matches&&!gl.isContextLost()
+      &&!document.documentElement.classList.contains('deck-showing-work');
   }
   function draw(now) {
-    frame=0;
-    if(!ready||gl.isContextLost())return;
-    const active=allowed();
-    const dt=Math.min(40,lastTime?now-lastTime:16.67);lastTime=now;
-    const follow=1-Math.pow(.88,dt/16.67),fade=1-Math.pow(.92,dt/16.67);
-    presence+=((pointerInside&&active?1:0)-presence)*fade;
-    x+=(targetX-x)*follow;y+=(targetY-y)*follow;
-    const age=(now-began)/1000;
-    const intro=active?Math.max(0,Math.min(age/.7,(4.6-age)/.9,1)):0;
-    const time=now*.0003;
-    for(let i=0;i<3;i++){
-      points[i*3]=width*(.23+.52*(.5+.5*Math.sin(time*(.8+i*.17)+i*2.6)));
-      points[i*3+1]=height*(.32+.4*(.5+.5*Math.cos(time*(1+i*.11)+i*1.9)));
-      points[i*3+2]=Math.max(36,width*(.105+i*.009));
-      strengths[i]=active?(.56*intro+.18*presence)*(.7+.3*Math.sin(time*1.2+i)):0;
+    frame = 0;
+    if (!ready || gl.isContextLost()) return;
+    if (!allowed()) {
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      canvas.dataset.state = 'rest';
+      return;
     }
-    points.set([x,y,Math.max(44,width*.15)],9);
-    strengths[3]=active?presence*1.15:0;
-    gl.uniform3fv(uniforms['uPts[0]'],points);
-    gl.uniform1fv(uniforms['uStrength[0]'],strengths);
-    gl.drawArrays(gl.TRIANGLES,0,6);
-    if(active&&(intro>0||age<.7||pointerInside||presence>.002))frame=requestAnimationFrame(draw);
-    canvas.dataset.state=active&&(intro>0||pointerInside||presence>.002)?'live':'rest';
+    frame = requestAnimationFrame(draw);
+    const elapsed = lastTime ? now - lastTime : 33;
+    if (!pointerInside && touchPulse < .02 && elapsed < 30) return;
+    const dt = Math.max(0, Math.min(50, elapsed));
+    lastTime = now;
+
+    // The idle brush travels over the actual line bounds, so it reaches the text at any width.
+    const phase = now * .00053;
+    const {left, right, top, bottom} = textBounds;
+    const driftX = left + (right - left) * (.5 + .41 * Math.sin(phase));
+    const driftY = top + (bottom - top) * (.5 + .42 * Math.sin(phase * .81 + .8));
+    touchPulse *= Math.exp(-dt / 220);
+    if (touchPulse < .01) touchPulse = 0;
+    const control = pointerInside ? 1 : touchPulse;
+    const follow = 1 - Math.exp(-dt / (pointerInside ? 95 : 210));
+    x += (driftX + (pointerX - driftX) * control - x) * follow;
+    y += (driftY + (pointerY - driftY) * control - y) * follow;
+
+    const driftStrength = 1.05 + .08 * Math.cos(phase * 1.7);
+    const previewBoost = now < previewUntil ? .16 * Math.min(1, (previewUntil - now) / 400) : 0;
+    const strength = settings.strength * (driftStrength + (1.23 - driftStrength) * control + previewBoost);
+    gl.uniform3f(uniforms.uPoint, x, y, settings.radius);
+    gl.uniform1f(uniforms.uStrength, strength);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    const mode = pointerInside ? 'pointer' : touchPulse ? 'touch' : 'drift';
+    if (canvas.dataset.state !== mode) {
+      canvas.dataset.state = mode;
+    }
   }
   function wake() { if(!frame&&ready) { lastTime=0;frame=requestAnimationFrame(draw); } }
-  title.addEventListener('pointermove',event=>{
+  function aim(event) {
+    const box=intro.getBoundingClientRect();
+    pointerX=event.clientX-box.left+padding;pointerY=event.clientY-box.top+padding;
+  }
+  function followPointer(event) {
     if(event.pointerType!=='mouse'&&event.pointerType!=='pen')return;
-    const box=title.getBoundingClientRect();
-    targetX=event.clientX-box.left+padding;targetY=event.clientY-box.top+padding;
+    aim(event);
     pointerInside=true;wake();
-  },{passive:true});
-  title.addEventListener('pointerleave',()=>{pointerInside=false;wake();});
+  }
+  intro.addEventListener('pointerenter', followPointer, {passive:true});
+  intro.addEventListener('pointermove', followPointer, {passive:true});
+  intro.addEventListener('pointerleave',()=>{pointerInside=false;wake();});
+  intro.addEventListener('click', event => {
+    if (event.pointerType !== 'touch' || !allowed()) return;
+    aim(event);
+    x=pointerX;y=pointerY;touchPulse=1;
+    wake();
+  });
   const queueBuild=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(build);};
-  new ResizeObserver(queueBuild).observe(title);
+  function hideInk() {
+    cancelAnimationFrame(frame);
+    frame=0;
+    canvas.dataset.state='rest';
+    intro.classList.remove('ink-ready');
+  }
+  document.addEventListener('appearance:ink',event=>{
+    const wasEnabled=settings.enabled;
+    settings=event.detail;
+    if(!settings.enabled) { hideInk(); return; }
+    if(settings.preview) previewUntil=performance.now()+1700;
+    if(!wasEnabled) queueBuild();
+    else if(!gl.isContextLost()) { setPalette(); wake(); }
+  });
+  new ResizeObserver(queueBuild).observe(intro);
   new MutationObserver(queueBuild).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   new MutationObserver(wake).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;wake();},{threshold:0}).observe(title);
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;wake();},{threshold:0}).observe(intro);
   document.addEventListener('visibilitychange',wake);
-  [reduce,forced].forEach(query=>query.addEventListener('change',()=>{if(query.matches){cancelAnimationFrame(frame);frame=0;title.classList.remove('ink-ready');}else queueBuild();}));
-  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();cancelAnimationFrame(frame);frame=0;title.classList.remove('ink-ready');});
+  [reduce,forced].forEach(query=>query.addEventListener('change',()=>{if(query.matches)hideInk();else queueBuild();}));
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();hideInk();});
   // A lost GPU context falls back to HTML rather than risking a blank title.
   document.fonts.ready.then(queueBuild);
   build();
