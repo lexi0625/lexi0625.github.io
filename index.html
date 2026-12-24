@@ -6,7 +6,17 @@
   <div class="languages" role="group" aria-label="Language / 语言"><button data-language="en" lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button data-language="zh" lang="zh-CN" aria-pressed="false">中文</button></div>
   <button class="appearance-trigger" type="button" popovertarget="appearance-panel"><span class="appearance-icon" aria-hidden="true"></span><span class="appearance-label"><span class="en" lang="en">Appearance</span><span class="zh" lang="zh-CN">外观设置</span></span></button></div>
 </header>
-<main id="main" class="home-experience"><div class="home-stage"><section class="welcome"><div class="welcome-main"><div class="welcome-intro ink-intro"><h1 class="intro-name" data-ink-text>Xinle (Lexi) Zhong</h1><p class="intro-description"><span class="en" lang="en"><span data-ink-text>I’m Lexi, an HCI / UX designer exploring how thoughtful objects and interactions can make everyday life feel more human.</span></span><span class="zh" lang="zh-CN"><span data-ink-text>你好，我是钟昕乐 Lexi，一名 HCI / UX 设计师，探索如何通过精心设计的物件与交互，让日常体验更贴近人。</span></span></p><canvas class="ink-canvas" aria-hidden="true"></canvas><div class="work-note"><img src="./assets/showroom/work-in-progress.png" alt="Work in progress" data-alt-en="Work in progress" data-alt-zh="作品集更新中" class="work-sign" width="262" height="300" decoding="async">
+<main id="main" class="home-experience"><div class="home-stage"><section class="welcome"><div class="welcome-main"><div class="welcome-intro ink-intro"><h1 class="intro-name" data-ink-text>Xinle (Lexi) Zhong</h1><p class="intro-description"><span class="en" lang="en"><span data-ink-text>I’m Lexi, an HCI / UX designer exploring how thoughtful objects and interactions can make everyday life feel more human.</span></span><span class="zh" lang="zh-CN"><span data-ink-text>你好，我是钟昕乐 Lexi，一名 HCI / UX 设计师，探索如何通过精心设计的物件与交互，让日常体验更贴近人。</span></span></p><canvas class="ink-canvas" aria-hidden="true"></canvas><div class="work-note">
+  <svg class="work-sign-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="work-sign-overlay" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -1.52 0 1.49 0" result="ink-mask"/>
+      <feFlood flood-color="#8f2422" result="sign-ink"/>
+      <feFlood flood-color="#848180" result="overlay-tone"/>
+      <feBlend in="sign-ink" in2="overlay-tone" mode="overlay" result="ink-overlay"/>
+      <feComposite in="ink-overlay" in2="ink-mask" operator="in"/>
+    </filter>
+  </svg>
+  <img src="./assets/showroom/work-in-progress.png" alt="Work in progress" data-alt-en="Work in progress" data-alt-zh="作品集更新中" class="work-sign" width="262" height="300" decoding="async">
   <p class="work-bubble en" lang="en"><svg class="work-bubble-outline" viewBox="0 0 250 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <path d="M42 12C50 4 69 3 86 8C100 2 126 2 144 8C163 2 182 7 194 15C212 12 233 19 237 31C249 38 247 53 232 60C229 73 207 79 189 74C172 82 146 83 127 77C108 83 81 82 65 74C47 80 24 76 19 66C5 63 1 52 7 44C2 32 13 21 30 21C33 17 36 14 42 12Z" vector-effect="non-scaling-stroke"/>
 </svg>This site is still taking shape. Thanks for bearing with any rough edges!</p>
