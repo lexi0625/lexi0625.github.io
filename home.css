@@ -143,6 +143,9 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
 }
 .home .tab-open { text-shadow: 0 1px 1.5px oklch(.25 .013 155 / .2); }
 .home .project-number { text-shadow: none; }
+.home .sheet-content { grid-template-areas: "media story"; }
+.home .sheet-story { grid-area: story; }
+.home .sheet-content > :is(.card-gallery, .cover-link) { grid-area: media; }
 .card-gallery { position: relative; min-width: 0; min-height: 0; }
 .gallery-art {
   container-type: size;
@@ -286,10 +289,12 @@ html.deck-ready { scroll-behavior: auto; }
   }
   .home .welcome .intro-name { font-size: 12px; }
   .home .welcome-intro { max-width: 42ch; }
+  .home .sheet-content { grid-template-areas: "story" "media"; }
   .deck-ready .home .welcome-main { padding-block: var(--welcome-top-space) 34px; }
   .deck-ready .home .sheet-surface { padding-bottom: 24px; }
+  .deck-ready .home .sheet-heading { height: auto; min-height: var(--tab-step); padding-bottom: 16px; }
   .deck-ready .home .project-link { font-size: 11px; }
-  .deck-ready .home .sheet-content { gap: 18px; }
+  .deck-ready .home .sheet-content { grid-template-rows: auto minmax(72px, 1fr); gap: 18px; }
 }
 @media (max-width: 420px) {
   .deck-ready .home .sheet-heading { gap: 8px; }

@@ -357,14 +357,14 @@ html[lang=zh-CN] .sheet-story > p:not(.small-label) { line-height: 1.85; }
   .welcome h1, .intro-description { color: CanvasText; text-shadow: none; }
 }
 
-/* The landing and PDF pages share the showroom header and appearance panel. */
+/* The landing and PDF pages share the quieter showroom header. */
 .showroom-header {
   position: relative;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: clamp(18px, 3.4vw, 60px);
   --nav-muted: color-mix(in srgb, var(--ink) 40%, var(--paper));
 }
-.showroom-header :is(.home-tagline, .main-nav, .languages, .languages button, .appearance-trigger) { font-size: 11px; }
+.showroom-header :is(.home-tagline, .main-nav, .languages, .languages button) { font-size: 11px; }
 .showroom-header :is(a, button, .languages > span) { color: var(--nav-muted); }
 .showroom-header :is(a, button):is(:hover, :focus-visible) { color: var(--ink); }
 .showroom-header .languages button[aria-pressed=true] { color: var(--nav-muted); }
@@ -386,6 +386,29 @@ html[lang=zh-CN] .sheet-story > p:not(.small-label) { line-height: 1.85; }
 }
 .home-tagline .en { font-variant-caps: all-small-caps; font-synthesis: small-caps; }
 .header-tools { display: flex; align-items: center; gap: 12px; }
+.cv-link, .showroom-header a.cv-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 9px;
+  color: var(--ink);
+  font-size: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cv-link::before {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  pointer-events: none;
+}
+.cv-link:is(:hover, :focus-visible)::before { border-color: currentColor; }
 .showroom-header .languages button { min-height: 44px; min-width: 44px; line-height: 1.5; }
 .showroom-header .languages { gap: 12px; }
 .showroom-header .main-nav a { padding-block: 12px; }
@@ -399,6 +422,8 @@ html[lang=zh-CN] .sheet-story > p:not(.small-label) { line-height: 1.85; }
   .showroom-header { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding-inline: 12px; }
   .showroom-header .home-tagline { font-size: 10px; letter-spacing: .02em; white-space: normal; }
   .header-tools { gap: 0; }
+  .site-header:not(.showroom-header):has(.cv-link) { gap: 8px; }
+  .site-header:not(.showroom-header):has(.cv-link) .wordmark { white-space: normal; }
 }
 .appearance-trigger, .appearance-heading button, .appearance-reset {
   min-height: 44px;
