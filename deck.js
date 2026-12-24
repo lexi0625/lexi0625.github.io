@@ -369,7 +369,8 @@
   measure();
   const initialize = () => {
     measure();
-    if (location.hash === '#work') openTab(0, true);
+    const projectIndex = location.hash === '#work' ? 0 : sheets.findIndex(sheet => location.hash === `#${sheet.id}`);
+    if (projectIndex >= 0) openTab(projectIndex, true);
     else if (!location.hash) { scrollTo({top:0,behavior:'instant'}); paint(performance.now(), true); }
   };
   if (document.readyState === 'complete') initialize();

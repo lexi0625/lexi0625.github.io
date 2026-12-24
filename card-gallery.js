@@ -37,6 +37,11 @@
           slide.removeAttribute('aria-hidden');
           current = destination;
           next = (destination + 1) % slides.length;
+          slides.forEach((card, index) => {
+            const layer = (index - current + slides.length) % slides.length;
+            if (layer < 3) card.dataset.layer = layer;
+            else card.removeAttribute('data-layer');
+          });
         }
       } catch {
         // Skip unreadable files while keeping the current image visible.
