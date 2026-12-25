@@ -158,10 +158,13 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
 }
 .gallery-frame {
   --frame-ratio: 4 / 3;
+  --gallery-width: 77cqw;
+  --frame-width: min(var(--gallery-width), calc(82cqh * var(--frame-ratio)));
   --photo-radius: clamp(12px, 1.5vw, 23px);
   --photo-paper: color-mix(in oklab, var(--sheet-start) 26%, #f6f5f0);
-  inset-block-start: 8%;
-  width: min(77cqw, calc(84cqh * var(--frame-ratio)));
+  /* The back photo extends roughly one tenth of the frame width above it. */
+  inset-block-start: max(8%, calc(var(--frame-width) * .1 + 5px));
+  width: var(--frame-width);
   aspect-ratio: var(--frame-ratio);
   container-type: size;
   isolation: isolate;
@@ -232,7 +235,7 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
   }
   .work-bubble::before { inset: 44% -8px auto auto; }
   .work-bubble::after { inset: 55% -16px auto auto; }
-  .gallery-frame { width: min(82cqw, calc(84cqh * var(--frame-ratio))); }
+  .gallery-frame { --gallery-width: 82cqw; }
   .single-card-image { width: min(88cqw, calc(84cqh * var(--media-ratio))); }
 }
 @supports (color: color-mix(in oklab, black, transparent)) {

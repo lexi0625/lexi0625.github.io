@@ -71,7 +71,9 @@
   let pointerInside = false, touchPulse = 0, lastTime = 0, previewUntil = 0;
   let x = 0, y = 0, pointerX = 0, pointerY = 0;
   let textBounds;
-  let settings = {enabled:true, strength:.59, radius:99, bleed:.45, palette:'magnilink'};
+  let settings = intro.dataset.inkSettings
+    ? JSON.parse(intro.dataset.inkSettings)
+    : {enabled:true, strength:.59, radius:99, bleed:.45, palette:'magnilink'};
   const padding=24;
   const palette = [...document.querySelectorAll('.project-sheet')].map(sheet => {
     const swatch = document.createElement('canvas');

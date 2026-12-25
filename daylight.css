@@ -1,0 +1,122 @@
+.home {
+  position: relative;
+  isolation: isolate;
+}
+
+.home > .showroom-header,
+.home .welcome { background-color: transparent; }
+
+.home > .showroom-header { --nav-muted: var(--muted); }
+
+.daylight {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: var(--daylight-height, min(560px, 68svh));
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(black calc(100% - 52px), transparent);
+  animation: daylight-arrive 2.4s cubic-bezier(.34, 0, .24, 1) both;
+}
+
+.daylight-field {
+  position: absolute;
+  inset: -70px;
+  background:
+    radial-gradient(ellipse at 24% 42%, transparent 18%, oklch(.60 .009 252 / .12) 100%),
+    linear-gradient(126deg, oklch(.63 .012 252 / .16), transparent 53%, oklch(.64 .008 252 / .13));
+}
+
+.daylight-canvas,
+.daylight-projection,
+.daylight-patches,
+.daylight-strips,
+.daylight-dapples {
+  position: absolute;
+  inset: 0;
+}
+
+.daylight-canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.daylight[data-ready] .daylight-canvas { display: block; }
+.daylight[data-ready] .daylight-projection { display: none; }
+
+.daylight-patches::before,
+.daylight-patches::after {
+  content: '';
+}
+
+.daylight-patches::before,
+.daylight-patches::after,
+.daylight-strips span,
+.daylight-dapples span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--length);
+  aspect-ratio: var(--ratio);
+  transform: translate(-50%, -50%) rotate(36deg);
+  background: radial-gradient(closest-side, oklch(1 0 0 / var(--strength)) 22%, transparent 100%);
+}
+
+.daylight-patches::before { --x: 31%; --y: 26%; --length: clamp(138px, 28vw, 460px); --ratio: 2.7; --strength: .91; }
+.daylight-patches::after { --x: 20%; --y: 67%; --length: clamp(180px, 36vw, 540px); --ratio: 2.1; --strength: .96; }
+.daylight-strips { --length: clamp(98px, 15vw, 230px); --ratio: 4.8; --strength: .39; }
+.daylight-strips span:nth-child(1) { --x: 39%; --y: 47%; }
+.daylight-strips span:nth-child(2) { --x: 64%; --y: 44%; --ratio: 2.7; --strength: .30; }
+.daylight-strips span:nth-child(3) { --x: 89%; --y: 40%; --ratio: 3.5; --strength: .34; }
+.daylight-dapples { --length: clamp(45px, 7vw, 108px); --ratio: 1.7; --strength: .34; }
+.daylight-dapples span:nth-child(1) { --x: 7%; --y: 45%; }
+.daylight-dapples span:nth-child(2) { --x: 46%; --y: 66%; }
+.daylight-dapples span:nth-child(3) { --x: 73%; --y: 74%; }
+.daylight-dapples span:nth-child(4) { --x: 83%; --y: 27%; }
+
+.daylight[data-still],
+.deck-showing-work .daylight {
+  animation-play-state: paused;
+}
+
+@keyframes daylight-arrive {
+  0%, 10% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.daylight-actions { display: flex; gap: clamp(4px, 1.4vw, 20px); }
+
+.daylight-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.daylight-actions button[hidden],
+.daylight-toggle[data-paused="false"] .daylight-resume,
+.daylight-toggle[data-paused="true"] .daylight-pause {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .daylight-actions button:hover { color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daylight { animation: none; }
+  .daylight-actions .daylight-toggle { display: none; }
+}
+
+@media (forced-colors: active) {
+  .home > .showroom-header, .home .welcome { background-color: Canvas; }
+  .daylight, .daylight-actions { display: none; }
+}
