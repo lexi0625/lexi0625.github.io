@@ -11,6 +11,7 @@
   const workCue = experience.querySelector('.welcome-bottom');
   const panel = document.querySelector('.appearance-panel');
   const sheets = [...experience.querySelectorAll('.project-sheet')];
+  if (!sheets.length) return;
   const buttons = sheets.map(sheet => sheet.querySelector('.tab-open'));
   const contents = sheets.map(sheet => sheet.querySelector('.sheet-content'));
   const galleries = sheets.map(sheet => sheet.querySelector('[data-gallery]'));
@@ -235,7 +236,9 @@
     const compact = innerWidth <= 720;
     height = innerHeight;
     const available = height - headerHeight;
-    flow = available < (compact ? 550 : 460);
+    const tabStep = Math.min(72, Math.max(57, available * .073));
+    const extraCardsNeedFlow = sheets.length > 3 && available - (sheets.length - 1) * tabStep < (compact ? 410 : 340);
+    flow = available < (compact ? 550 : 460) || extraCardsNeedFlow;
     root.style.setProperty('--deck-header', `${headerHeight}px`);
     root.classList.toggle('deck-flow', flow);
     root.classList.toggle('deck-ready', !flow);
@@ -255,7 +258,7 @@
     const deckStyle = getComputedStyle(experience);
     headroom = parseFloat(deckStyle.getPropertyValue('--deck-headroom'));
     footroom = parseFloat(deckStyle.getPropertyValue('--deck-footroom'));
-    step = Math.min(72, Math.max(57, available * .073));
+    step = tabStep;
     const desiredLift = compact ? Math.min(105, height * .11) : Math.min(218, height * .21);
     const lift = Math.min(desiredLift, Math.max(0, available - footroom - sheets.length * step - (compact ? 252 : 230)));
     openingOffset = headerHeight + lift;

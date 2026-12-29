@@ -1,12 +1,7 @@
-.home {
+[data-daylight-host] {
   position: relative;
   isolation: isolate;
 }
-
-.home > .showroom-header,
-.home .welcome { background-color: transparent; }
-
-.home > .showroom-header { --nav-muted: var(--muted); }
 
 .daylight {
   position: absolute;
@@ -75,8 +70,7 @@
 .daylight-dapples span:nth-child(3) { --x: 73%; --y: 74%; }
 .daylight-dapples span:nth-child(4) { --x: 83%; --y: 27%; }
 
-.daylight[data-still],
-.deck-showing-work .daylight {
+.daylight[data-still] {
   animation-play-state: paused;
 }
 
@@ -96,7 +90,7 @@
   padding: 0 4px;
   border: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--muted, #555b53);
   font-size: inherit;
   white-space: nowrap;
 }
@@ -108,7 +102,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .daylight-actions button:hover { color: var(--ink); }
+  .daylight-actions button:hover { color: var(--ink, #242623); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -117,6 +111,5 @@
 }
 
 @media (forced-colors: active) {
-  .home > .showroom-header, .home .welcome { background-color: Canvas; }
   .daylight, .daylight-actions { display: none; }
 }

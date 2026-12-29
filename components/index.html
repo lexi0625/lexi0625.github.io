@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reusable components · Lexi’s showroom</title>
+  <link rel="stylesheet" href="./daylight.css">
+  <link rel="stylesheet" href="./project-card.css">
+  <script src="./daylight.js" defer></script>
+  <script src="./card-gallery.js" defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root { font: 100%/1.55 "Helvetica Neue", Arial, sans-serif; color: #242623; background: #f2f2ef; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .2em; }
+    button { font: inherit; color: inherit; background: #ffffff66; border: 1px solid #24262346; border-radius: 2em; padding: .45em .9em; cursor: pointer; }
+    .measure { width: min(100% - 2rem, 67rem); margin-inline: auto; }
+    .intro { padding: 1.25rem 0 clamp(2.5rem, 7vw, 5rem); }
+    .intro nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .875rem; }
+    .intro header { padding-top: clamp(3rem, 8vw, 6.5rem); }
+    h1 { font-size: clamp(2.5rem, 6.8vw, 5.4rem); font-weight: 500; letter-spacing: -.055em; line-height: 1.04; margin: 0 0 .4em; text-wrap: balance; }
+    .intro p { max-width: 44ch; margin: 0; }
+    .downloads { margin-block: 3rem; }
+    .downloads h2 { font-size: 1.375rem; font-weight: 500; }
+    .downloads ul { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; padding-left: 1.1em; }
+    .downloads a { display: inline-block; padding-block: .25rem; }
+  </style>
+<meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <main>
+    <section class="intro" data-daylight-host>
+      <div class="daylight" aria-hidden="true">
+    <div class="daylight-field">
+      <div class="daylight-projection">
+        <div class="daylight-patches"></div>
+        <div class="daylight-strips"><span></span><span></span><span></span></div>
+        <div class="daylight-dapples"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <canvas class="daylight-canvas"></canvas>
+  </div>
+      <nav class="measure" data-daylight-header aria-label="Example">
+        <a href="../index.html">← Lexi’s showroom</a>
+        <button type="button" data-daylight-toggle aria-pressed="false" hidden>Pause light</button>
+      </nav>
+      <header class="measure" data-daylight-hero>
+        <h1>Daylight &amp;<br>project cards</h1>
+        <p>Two pieces of Lexi’s showroom you can reuse on a static website. Move your pointer across the light, then scroll to see the image deck.</p>
+      </header>
+    </section>
+    <div class="measure">
+      <article class="project-sheet" id="sample">
+    <div class="sheet-surface">
+      <div class="sheet-heading"><h2>Color studies</h2><span class="sheet-discipline">Sample project</span></div>
+      <div class="sheet-content" id="project-body-sample">
+        <div class="sheet-story"><h3>Three studies in color and form</h3><p>The images share a frame and rotate automatically while the card is in view. Each image can retain its own proportions and transparency.</p></div>
+        <div class="card-gallery" data-gallery><div class="cover-link"><div class="project-art gallery-art"><div class="gallery-frame"><div class="gallery-slide" data-layer="0" data-current>
+    <div class="gallery-media gallery-media-fill" style="--media-ratio:1.3333333333333333"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20480%22%3E%3Crect%20width%3D%22640%22%20height%3D%22480%22%20fill%3D%22%23ded9ca%22%2F%3E%3Crect%20x%3D%22135%22%20y%3D%22113%22%20width%3D%22370%22%20height%3D%22254%22%20rx%3D%2235%22%20fill%3D%22%23786855%22%20transform%3D%22rotate(-7%20320%20240)%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22240%22%20r%3D%2288%22%20fill%3D%22%23d3956e%22%2F%3E%3C%2Fsvg%3E" alt="Orange disc on warm paper" width="640" height="480" decoding="async" fetchpriority="high"></div>
+  </div><div class="gallery-slide" data-layer="1" aria-hidden="true">
+    <div class="gallery-media gallery-media-fill" style="--media-ratio:1.3333333333333333"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20480%22%3E%3Crect%20width%3D%22640%22%20height%3D%22480%22%20fill%3D%22%23d5ddd3%22%2F%3E%3Crect%20x%3D%22135%22%20y%3D%22113%22%20width%3D%22370%22%20height%3D%22254%22%20rx%3D%2235%22%20fill%3D%22%23637c78%22%20transform%3D%22rotate(0%20320%20240)%22%2F%3E%3Ccircle%20cx%3D%22348%22%20cy%3D%22240%22%20r%3D%2288%22%20fill%3D%22%23dfc573%22%2F%3E%3C%2Fsvg%3E" alt="Yellow disc on sage paper" width="640" height="480" decoding="async" loading="lazy"></div>
+  </div><div class="gallery-slide" data-layer="2" aria-hidden="true">
+    <div class="gallery-media gallery-media-fill" style="--media-ratio:1.3333333333333333"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20480%22%3E%3Crect%20width%3D%22640%22%20height%3D%22480%22%20fill%3D%22%23d5dbea%22%2F%3E%3Crect%20x%3D%22135%22%20y%3D%22113%22%20width%3D%22370%22%20height%3D%22254%22%20rx%3D%2235%22%20fill%3D%22%23635f7c%22%20transform%3D%22rotate(7%20320%20240)%22%2F%3E%3Ccircle%20cx%3D%22376%22%20cy%3D%22240%22%20r%3D%2288%22%20fill%3D%22%23e7b7b9%22%2F%3E%3C%2Fsvg%3E" alt="Pink disc on lilac paper" width="640" height="480" decoding="async" loading="lazy"></div>
+  </div></div></div></div></div>
+      </div>
+
+    </div>
+  </article>
+      <section class="downloads">
+        <h2>Use them on your site</h2>
+        <p>Copy the example markup and the files for the component you need. The components run with plain HTML, CSS, and JavaScript.</p>
+        <ul>
+          <li><a href="./README.md">Setup guide</a></li>
+          <li><a href="./daylight.css" download>Daylight CSS</a></li>
+          <li><a href="./daylight.js" download>Daylight JavaScript</a></li>
+          <li><a href="./project-card.css" download>Project card CSS</a></li>
+          <li><a href="./card-gallery.js" download>Gallery JavaScript</a></li>
+          <li><a href="./markup.mjs" download>Optional HTML templates</a></li>
+          <li><a href="./LICENSE">MIT license</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -4,6 +4,7 @@
 
   document.querySelectorAll('[data-gallery]').forEach(gallery => {
     const slides = [...gallery.querySelectorAll('.gallery-slide')];
+    if (slides.length < 2) return;
     let current = 0;
     let next = 1;
     let visible = false;
@@ -12,7 +13,7 @@
     let timer = 0;
 
     function canPlay() {
-      const open = !root.classList.contains('deck-ready') || gallery.hasAttribute('data-gallery-open');
+      const open = !gallery.closest('.project-stack') || !root.classList.contains('deck-ready') || gallery.hasAttribute('data-gallery-open');
       return visible && open && !document.hidden && !reducedMotion.matches && !hovered && !gallery.contains(document.activeElement);
     }
 

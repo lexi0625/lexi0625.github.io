@@ -1,9 +1,13 @@
-const showroomDaylight = (() => {
-  const hero = document.querySelector('.welcome');
-  const header = document.querySelector('.showroom-header');
-  const lighting = document.querySelector('.daylight');
+document.querySelectorAll('[data-daylight-host]').forEach(host => {
+  const hero = host.querySelector('[data-daylight-hero]') ?? host;
+  const header = host.querySelector('[data-daylight-header]');
+  const lighting = host.querySelector('.daylight');
+  if (!lighting) return;
   const canvas = lighting.querySelector('.daylight-canvas');
-  const toggle = hero.querySelector('.daylight-toggle');
+  const toggle = host.querySelector('[data-daylight-toggle], .daylight-toggle');
+  const followsDeck = host.hasAttribute('data-daylight-deck');
+  const page = document.documentElement;
+  let workShowing = followsDeck && page.classList.contains('deck-showing-work');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const forcedColors = matchMedia('(forced-colors: active)');
   const output = canvas.getContext('2d');
@@ -197,7 +201,7 @@ const showroomDaylight = (() => {
   }
 
   function isVisible() {
-    return visible && !document.hidden && !forcedColors.matches && !document.documentElement.classList.contains('deck-showing-work');
+    return visible && !document.hidden && !forcedColors.matches && !workShowing;
   }
 
   function requestDraw() {
@@ -233,9 +237,10 @@ const showroomDaylight = (() => {
   }
 
   function resize() {
-    const { width, height: heroHeight } = hero.getBoundingClientRect();
-    const headerHeight = header.getBoundingClientRect().height;
-    const height = headerHeight + heroHeight;
+    const { width, top } = lighting.getBoundingClientRect();
+    const { top: heroTop, height: heroHeight } = hero.getBoundingClientRect();
+    const heroOffset = Math.max(0, heroTop - top);
+    const height = heroOffset + heroHeight;
     if (width < 1 || heroHeight < 1) return;
     lighting.style.setProperty('--daylight-height', `${height}px`);
     const resolution = Math.min(1, 700 / width, 445 / height);
@@ -247,7 +252,7 @@ const showroomDaylight = (() => {
     }
     scale.x = canvas.width / width;
     scale.y = canvas.height / height;
-    scale.heroTop = headerHeight * scale.y;
+    scale.heroTop = heroOffset * scale.y;
     scale.heroHeight = heroHeight * scale.y;
     scale.radius = Math.min(heroHeight, width * 1.12) * resolution;
     scale.patchLength = .65 + .35 * smoothstep(.75, 1.9, width / heroHeight);
@@ -289,15 +294,16 @@ const showroomDaylight = (() => {
     touchReset = setTimeout(clearPointer, 950);
   }
 
-  for (const region of [header, hero]) {
+  for (const region of header ? [header, hero] : [hero]) {
     region.addEventListener('pointermove', followPointer, { passive: true });
     region.addEventListener('pointerleave', releasePointer);
     region.addEventListener('click', touchLight);
   }
 
-  toggle.addEventListener('click', () => {
+  toggle?.addEventListener('click', () => {
     paused = !paused;
     toggle.dataset.paused = String(paused);
+    toggle.setAttribute('aria-pressed', String(paused));
     if (paused) clearPointer();
     syncVisibility();
   });
@@ -322,32 +328,25 @@ const showroomDaylight = (() => {
   forcedColors.addEventListener('change', syncVisibility);
   document.addEventListener('visibilitychange', syncVisibility);
   const sizeObserver = new ResizeObserver(resize);
-  sizeObserver.observe(header);
+  if (host !== hero) sizeObserver.observe(host);
+  if (header) sizeObserver.observe(header);
   sizeObserver.observe(hero);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     syncVisibility();
   }).observe(lighting);
-  const page = document.documentElement;
-  let workShowing = page.classList.contains('deck-showing-work');
-  new MutationObserver(() => {
-    const showing = page.classList.contains('deck-showing-work');
-    if (showing === workShowing) return;
-    workShowing = showing;
-    syncVisibility();
-  }).observe(page, { attributes: true, attributeFilter: ['class'] });
+  if (followsDeck) {
+    new MutationObserver(() => {
+      const showing = page.classList.contains('deck-showing-work');
+      if (showing === workShowing) return;
+      workShowing = showing;
+      syncVisibility();
+    }).observe(page, { attributes: true, attributeFilter: ['class'] });
+  }
 
   lighting.toggleAttribute('data-ready', true);
-  toggle.hidden = false;
+  if (toggle) toggle.hidden = false;
   resize();
   syncVisibility();
 
-  return {
-    defaults,
-    setSettings(values) {
-      Object.assign(settings, values);
-      updateExposure = true;
-      requestDraw();
-    },
-  };
-})();
+});

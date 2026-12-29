@@ -1,0 +1,156 @@
+/* Project cards can be used in normal page flow or in the showroom’s pinned stack. */
+.project-sheet {
+  --sheet-surface: linear-gradient(var(--sheet-angle, 100deg), var(--sheet-start, #bdc9bc), var(--sheet-middle, #d5ddd3) var(--sheet-midpoint, 56%), var(--sheet-end, #eeece2));
+  --sheet-glass: linear-gradient(var(--sheet-angle, 100deg),
+    color-mix(in oklab, var(--sheet-start, #bdc9bc) var(--card-opacity, 64%), transparent),
+    color-mix(in oklab, var(--sheet-middle, #d5ddd3) var(--card-opacity, 64%), transparent) var(--sheet-midpoint, 56%),
+    color-mix(in oklab, var(--sheet-end, #eeece2) var(--card-opacity, 64%), transparent));
+  color: var(--ink, #242623);
+}
+:where(.project-sheet) .sheet-content { grid-template-areas: "media story"; }
+:where(.project-sheet) .sheet-story { grid-area: story; }
+:where(.project-sheet) .sheet-content > :is(.card-gallery, .cover-link) { grid-area: media; }
+:where(.project-sheet) .sheet-surface {
+  min-height: inherit;
+  padding: 30px var(--sheet-padding, clamp(22px, 4.5vw, 68px));
+  border: 1px solid oklch(.37 .025 240 / .26);
+  border-radius: var(--sheet-radius, 24px);
+  background: var(--sheet-color, #dce4d7);
+  background-image: var(--sheet-surface);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / .55),
+    inset 0 -1px 0 oklch(.37 .025 240 / .18),
+    0 3px 6px -2px oklch(.25 .013 155 / .18),
+    0 9px 16px -6px oklch(.25 .013 155 / .25);
+}
+:where(.project-sheet) .sheet-heading { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr) auto; gap: 32px; align-items: start; margin-bottom: 32px; }
+:where(.project-sheet) .sheet-heading h2 { display: flex; font-size: clamp(30px, 2.9vw, 46px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; margin: 0; }
+:where(.project-sheet) .tab-open { display: inline-flex; align-items: center; gap: clamp(14px, 1.5vw, 24px); font: inherit; letter-spacing: inherit; line-height: inherit; text-align: left; background: none; border: 0; padding: 0; }
+:where(.project-sheet) .project-number { font-size: 11px; font-weight: 400; letter-spacing: .01em; font-variant-numeric: tabular-nums; color: #242623a6; }
+:where(.project-sheet) .sheet-discipline { padding-top: 2px; font-size: 13px; line-height: 1.7; }
+:where(.project-sheet) .sheet-discipline .muted { color: #242623a6; }
+:where(.project-sheet) .project-link { margin-top: 7px; display: inline-flex; align-items: center; gap: 16px; font-size: var(--text-control, .75rem); line-height: 1.6; white-space: nowrap; }
+:where(.project-sheet) .link-square { display: inline-block; width: 5px; height: 5px; background: currentColor; flex: none; transition: transform .2s; }
+:where(.project-sheet) .project-link:hover .link-square { transform: rotate(45deg); }
+:where(.project-sheet) .sheet-content { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: clamp(32px, 5.3vw, 88px); }
+:where(.project-sheet) .cover-link { display: block; overflow: hidden; min-width: 0; text-decoration: none; }
+:where(.project-sheet) .project-art { height: 390px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+:where(.project-sheet) .project-art img { display: block; }
+:where(.project-sheet) .sheet-story { display: flex; flex-direction: column; min-width: 0; padding: 8px 0 0; }
+:where(.project-sheet) .small-label { font-size: 11px; line-height: 1.6; font-weight: 400; letter-spacing: .035em; margin: 0 0 20px; color: #242623a6; }
+:where(.project-sheet) .sheet-story h3 { font-size: clamp(25px, 2.25vw, 36px); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; max-width: 18ch; margin: 0 0 24px; text-wrap: balance; overflow-wrap: break-word; }
+:where(.project-sheet) .sheet-story > p:not(.small-label) { font-size: var(--text-body, 1rem); line-height: 1.6; margin: 0 0 24px; max-width: 43ch; color: #343931; text-wrap: pretty; }
+:where(.project-sheet) .sheet-tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 11px; line-height: 1.5; padding-top: 18px; border-top: 1px solid var(--rule, #24262324); }
+:where(.project-sheet) .sheet-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 11px; line-height: 1.6; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule, #24262324); color: #242623b3; }
+html[lang=zh-CN] :where(.project-sheet) .sheet-story h3 { line-height: 1.4; letter-spacing: -.015em; }
+html[lang=zh-CN] :where(.project-sheet) .sheet-story > p:not(.small-label) { line-height: 1.7; }
+
+:where(.project-sheet) .card-gallery { position: relative; min-width: 0; min-height: 0; }
+:where(.project-sheet) .gallery-art {
+  container-type: size;
+  background: transparent;
+}
+:where(.project-sheet) .gallery-frame, :where(.project-sheet) .single-card-image {
+  position: absolute;
+  inset: 4% auto auto 50%;
+  translate: -50% 0;
+}
+:where(.project-sheet) .gallery-frame {
+  --frame-ratio: 4 / 3;
+  --gallery-width: 77cqw;
+  --frame-width: min(var(--gallery-width), calc(82cqh * var(--frame-ratio)));
+  --photo-radius: clamp(12px, 1.5vw, 23px);
+  --photo-paper: color-mix(in oklab, var(--sheet-start, #bdc9bc) 26%, #f6f5f0);
+  /* The back photo extends roughly one tenth of the frame width above it. */
+  inset-block-start: max(8%, calc(var(--frame-width) * .1 + 5px));
+  width: var(--frame-width);
+  aspect-ratio: var(--frame-ratio);
+  container-type: size;
+  isolation: isolate;
+}
+:where(.project-sheet) .gallery-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: var(--photo-radius);
+  background: var(--photo-paper);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .06),
+    0 2px 4px rgb(0 0 0 / .12), 0 12px 24px -12px rgb(0 0 0 / .4);
+  opacity: 0;
+  transform: translate(6%, -2%) rotate(3deg);
+  transition: transform 320ms var(--ease-out, cubic-bezier(.22, 1, .36, 1)), opacity 260ms var(--ease-out, cubic-bezier(.22, 1, .36, 1));
+  pointer-events: none;
+}
+:where(.project-sheet) .gallery-slide[data-layer] { opacity: 1; }
+:where(.project-sheet) .gallery-slide[data-layer="2"] {
+  z-index: 1;
+  transform: translate(-3%, -7%) rotate(-7deg) scale(.96);
+}
+:where(.project-sheet) .gallery-slide[data-layer="1"] {
+  z-index: 2;
+  transform: translate(-7%, 0) rotate(-4deg) scale(.98);
+}
+:where(.project-sheet) .gallery-slide[data-layer="0"] { z-index: 3; transform: none; }
+:where(.project-sheet) .gallery-media {
+  overflow: hidden;
+  position: relative;
+  width: min(96%, calc(96cqh * var(--media-ratio)));
+  aspect-ratio: var(--media-ratio);
+}
+:where(.project-sheet) .gallery-media-fill {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+:where(.project-sheet) .gallery-media img, :where(.project-sheet) .single-card-image img { width: 100%; height: 100%; object-fit: contain; }
+:where(.project-sheet) .gallery-media-fill img { object-fit: cover; object-position: var(--media-focus, 50% 50%); }
+:where(.project-sheet) .gallery-media-cropped img {
+  position: absolute;
+  inset: var(--source-top) auto auto var(--source-left);
+  width: var(--source-width);
+  height: var(--source-height);
+  max-width: none;
+}
+:where(.project-sheet) .single-card-image {
+  width: min(78cqw, calc(76cqh * var(--media-ratio)));
+  aspect-ratio: var(--media-ratio);
+  overflow: hidden;
+}
+:where(.project-sheet) .single-card-image.gallery-media-fill {
+  width: 80cqw;
+  height: 84cqh;
+}
+@supports (color: color-mix(in oklab, black, transparent)) {
+  :where(.project-sheet) .sheet-surface {
+    background-color: transparent;
+    background-image: var(--sheet-glass);
+    -webkit-backdrop-filter: blur(var(--card-blur, 12px));
+    backdrop-filter: blur(var(--card-blur, 12px));
+  }
+}
+@media (max-width: 720px) {
+  :where(.project-sheet) .sheet-content { grid-template-areas: "story" "media"; }
+  :where(.project-sheet) .sheet-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+  :where(.project-sheet) .sheet-heading h2 { font-size: clamp(26px,6.7vw,40px); line-height: 1.12; }
+  :where(.project-sheet) .tab-open { gap: 12px; }
+  :where(.project-sheet) .project-number { font-size: 10px; }
+  :where(.project-sheet) .sheet-discipline { display: none; }
+  :where(.project-sheet) .project-link { margin-top: 5px; font-size: 11px; gap: 10px; }
+  :where(.project-sheet) .sheet-content { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  :where(.project-sheet) .project-art { height: 280px; }
+  :where(.project-sheet) .sheet-story { padding: 0; }
+  :where(.project-sheet) .sheet-story .small-label { display: none; }
+  :where(.project-sheet) .sheet-story h3, html[lang=zh-CN] :where(.project-sheet) .sheet-story h3 { font-size: 23px; line-height: 1.3; max-width: 100%; margin-bottom: 12px; }
+  :where(.project-sheet) .sheet-story > p:not(.small-label) { margin-bottom: 0; max-width: 100%; }
+  :where(.project-sheet) .gallery-frame { --gallery-width: 82cqw; }
+  :where(.project-sheet) .single-card-image { width: min(88cqw, calc(84cqh * var(--media-ratio))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.project-sheet) .gallery-slide { transition: none; }
+}
+@media (forced-colors: active) {
+  :where(.project-sheet) .sheet-surface { background: Canvas; border-color: CanvasText; backdrop-filter: none; }
+}

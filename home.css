@@ -18,7 +18,8 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
   color: var(--ink);
   overflow-anchor: none;
 }
-.home .welcome { background: var(--paper); }
+.home > .showroom-header, .home .welcome { background-color: transparent; }
+.home > .showroom-header { --nav-muted: var(--muted); }
 .home .welcome-main { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
 .home .welcome-intro { width: 100%; max-width: 62ch; justify-self: center; padding: 0; text-align: center; }
 .home .welcome .intro-name { margin: 0 0 14px; color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.5; letter-spacing: .01em; }
@@ -128,98 +129,8 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
   padding: 0;
 }
 .home .pink { --sheet-ink-source: var(--sheet-start); }
-.sheet-surface {
-  min-height: inherit;
-  padding: 30px var(--sheet-padding);
-  border: 1px solid oklch(.37 .025 240 / .26);
-  border-radius: var(--sheet-radius);
-  background: var(--sheet-color);
-  background-image: var(--sheet-surface);
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / .55),
-    inset 0 -1px 0 oklch(.37 .025 240 / .18),
-    0 3px 6px -2px oklch(.25 .013 155 / .18),
-    0 9px 16px -6px oklch(.25 .013 155 / .25);
-}
 .home .tab-open { text-shadow: 0 1px 1.5px oklch(.25 .013 155 / .2); }
 .home .project-number { text-shadow: none; }
-.home .sheet-content { grid-template-areas: "media story"; }
-.home .sheet-story { grid-area: story; }
-.home .sheet-content > :is(.card-gallery, .cover-link) { grid-area: media; }
-.card-gallery { position: relative; min-width: 0; min-height: 0; }
-.gallery-art {
-  container-type: size;
-  background: transparent;
-}
-.gallery-frame, .single-card-image {
-  position: absolute;
-  inset: 4% auto auto 50%;
-  translate: -50% 0;
-}
-.gallery-frame {
-  --frame-ratio: 4 / 3;
-  --gallery-width: 77cqw;
-  --frame-width: min(var(--gallery-width), calc(82cqh * var(--frame-ratio)));
-  --photo-radius: clamp(12px, 1.5vw, 23px);
-  --photo-paper: color-mix(in oklab, var(--sheet-start) 26%, #f6f5f0);
-  /* The back photo extends roughly one tenth of the frame width above it. */
-  inset-block-start: max(8%, calc(var(--frame-width) * .1 + 5px));
-  width: var(--frame-width);
-  aspect-ratio: var(--frame-ratio);
-  container-type: size;
-  isolation: isolate;
-}
-.gallery-slide {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  z-index: 4;
-  overflow: hidden;
-  border-radius: var(--photo-radius);
-  background: var(--photo-paper);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / .06),
-    0 2px 4px rgb(0 0 0 / .12), 0 12px 24px -12px rgb(0 0 0 / .4);
-  opacity: 0;
-  transform: translate(6%, -2%) rotate(3deg);
-  transition: transform 320ms var(--ease-out), opacity 260ms var(--ease-out);
-  pointer-events: none;
-}
-.gallery-slide[data-layer] { opacity: 1; }
-.gallery-slide[data-layer="2"] {
-  z-index: 1;
-  transform: translate(-3%, -7%) rotate(-7deg) scale(.96);
-}
-.gallery-slide[data-layer="1"] {
-  z-index: 2;
-  transform: translate(-7%, 0) rotate(-4deg) scale(.98);
-}
-.gallery-slide[data-layer="0"] { z-index: 3; transform: none; }
-.gallery-media {
-  overflow: hidden;
-  position: relative;
-  width: min(96%, calc(96cqh * var(--media-ratio)));
-  aspect-ratio: var(--media-ratio);
-}
-.gallery-media-fill {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-}
-.gallery-media img, .single-card-image img { width: 100%; height: 100%; object-fit: contain; }
-.gallery-media-fill img { object-fit: cover; object-position: var(--media-focus, 50% 50%); }
-.gallery-media-cropped img {
-  position: absolute;
-  inset: var(--source-top) auto auto var(--source-left);
-  width: var(--source-width);
-  height: var(--source-height);
-  max-width: none;
-}
-.single-card-image {
-  width: min(78cqw, calc(76cqh * var(--media-ratio)));
-  aspect-ratio: var(--media-ratio);
-  overflow: hidden;
-}
 @media (max-width: 720px) {
   .work-note {
     --sign-width: clamp(48px, 13vw, 68px);
@@ -235,28 +146,18 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
   }
   .work-bubble::before { inset: 44% -8px auto auto; }
   .work-bubble::after { inset: 55% -16px auto auto; }
-  .gallery-frame { --gallery-width: 82cqw; }
-  .single-card-image { width: min(88cqw, calc(84cqh * var(--media-ratio))); }
-}
-@supports (color: color-mix(in oklab, black, transparent)) {
-  .home .sheet-surface {
-    background-color: transparent;
-    background-image: var(--sheet-glass);
-    -webkit-backdrop-filter: blur(var(--card-blur));
-    backdrop-filter: blur(var(--card-blur));
-  }
 }
 html.deck-ready { scroll-behavior: auto; }
 .deck-ready .home .home-stage { top: 0; }
 .deck-ready .home .welcome {
-  height: calc(var(--stage-height) - var(--opening-offset) - 3 * var(--tab-step) - var(--deck-footroom));
+  height: calc(var(--stage-height) - var(--opening-offset) - var(--sheet-count, 3) * var(--tab-step) - var(--deck-footroom));
   transition: opacity 160ms ease-out, visibility 160ms;
 }
 .deck-ready .home .welcome-main { padding-block: 8px clamp(28px, 11vh, 104px); }
 .deck-showing-work .home .welcome { opacity: 0; visibility: hidden; }
 .deck-ready .home .project-sheet {
   inset-inline: calc(var(--deck-edge) + var(--sheet-depth) * var(--deck-stagger));
-  height: calc(var(--stage-height) - 2 * var(--tab-step) - var(--deck-headroom) - var(--deck-footroom) - var(--deck-gap));
+  height: calc(var(--stage-height) - (var(--sheet-count, 3) - 1) * var(--tab-step) - var(--deck-headroom) - var(--deck-footroom) - var(--deck-gap));
   padding: 0;
   overflow: visible;
   translate: none;
@@ -292,7 +193,6 @@ html.deck-ready { scroll-behavior: auto; }
   }
   .home .welcome .intro-name { font-size: 12px; }
   .home .welcome-intro { max-width: 42ch; }
-  .home .sheet-content { grid-template-areas: "story" "media"; }
   .deck-ready .home .welcome-main { padding-block: var(--welcome-top-space) 34px; }
   .deck-ready .home .sheet-surface { padding-bottom: 24px; }
   .deck-ready .home .sheet-heading { height: auto; min-height: var(--tab-step); padding-bottom: 16px; }
@@ -315,7 +215,6 @@ html.deck-ready { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   .ink-ready .ink-canvas { display: none; }
   .deck-ready .sheet-surface, .home .scroll-cue, .home .link-square { transform: none !important; transition: none; }
-  .gallery-slide { transition: none; }
   .work-bubble { animation: none; opacity: 1; }
 }
 @media (forced-colors: active) {
