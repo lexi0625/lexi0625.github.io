@@ -42,6 +42,16 @@ function renderMedia(slide, className, eager) {
   const styles = [`--media-ratio:${frame.width / frame.height}`];
   if (slide.fill) shape.push('gallery-media-fill');
   if (slide.focus) styles.push(`--media-focus:${slide.focus}`);
+  const edge = slide.extendEdges;
+  if (className === 'gallery-media' && !slide.fill && !slide.crop &&
+      Number.isInteger(edge) && edge > 0 && edge * 2 < slide.width) {
+    shape.push('gallery-media-extended');
+    styles.push(
+      `border-image-source:url(${JSON.stringify(slide.src)})`,
+      `--media-edge-slice:${edge}`,
+      `--media-center-ratio:${(slide.width - edge * 2) / slide.height}`,
+    );
+  }
   if (slide.crop) {
     const { left, top, width, height } = slide.crop;
     shape.push('gallery-media-cropped');
