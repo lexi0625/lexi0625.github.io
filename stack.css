@@ -130,6 +130,8 @@ html[lang=zh-CN] .intro-description { line-height: 1.9; letter-spacing: 0; }
   --muted: oklch(.34 .015 155);
   --accent: var(--ink);
   --preview-gradient: var(--sheet-glass);
+  --edge-light: oklch(.99 .002 260 / .5);
+  --side-fade: clamp(16px, calc((100vw - 60rem) / 2 - 12px), 11vw);
   min-height: 100vh;
   color: var(--ink);
   background: var(--sheet-color);
@@ -139,39 +141,49 @@ html[lang=zh-CN] .intro-description { line-height: 1.9; letter-spacing: 0; }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .pdf-project { background-color: var(--showroom-backdrop); background-image: var(--sheet-glass); }
 }
+.pdf-project > .showroom-header { background: transparent; }
 .pdf-reader {
   width: min(calc(100% - 24px), 56rem);
   margin-inline: auto;
   padding: 12px clamp(8px, 2vw, 24px) clamp(48px, 6vw, 88px);
 }
-.pdf-project::before, .pdf-project::after, .pdf-reader::before {
+.pdf-project::before, .pdf-project::after, .pdf-reader::before, .pdf-reader::after {
   content: '';
   position: fixed;
   pointer-events: none;
   z-index: 20;
+  background: var(--edge-light);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.pdf-reader::before, .pdf-reader::after {
+  inset-block: 0;
+  width: var(--side-fade);
+  mask-image: linear-gradient(var(--side-fade-direction), #000, #0009 42%, transparent);
 }
 .pdf-reader::before {
-  inset: 0;
-  box-shadow: inset 0 0 clamp(24px, 4vw, 64px) oklch(.26 .027 260 / .13);
+  left: 0;
+  --side-fade-direction: to right;
+}
+.pdf-reader::after {
+  right: 0;
+  --side-fade-direction: to left;
 }
 .pdf-project::before, .pdf-project::after {
   inset-inline: 0;
-  background: oklch(.99 0 0 / .45);
-  backdrop-filter: blur(6px);
 }
 .pdf-project::before {
   top: 0;
-  height: clamp(184px, calc(148px + 5.8vw), 230px);
-  backdrop-filter: blur(9px);
-  mask-image: linear-gradient(#000 48%, #0009 85%, transparent);
+  height: clamp(132px, 21svh, 202px);
+  mask-image: linear-gradient(#000 8%, #000d 32%, #0006 66%, transparent);
 }
 .pdf-project::after {
   bottom: 0;
-  height: clamp(36px, 8vh, 76px);
-  mask-image: linear-gradient(transparent, #000);
+  height: clamp(54px, 13svh, 128px);
+  mask-image: linear-gradient(to top, #000 5%, #000c 33%, #0005 68%, transparent);
 }
-@media (forced-colors: active) {
-  .pdf-project::before, .pdf-project::after, .pdf-reader::before { display: none; }
+@media print, (forced-colors: active), (prefers-contrast: more) {
+  .pdf-project::before, .pdf-project::after, .pdf-reader::before, .pdf-reader::after { display: none; }
 }
 .reader-toolbar a, .reader-next a {
   display: inline-flex;
