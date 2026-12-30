@@ -67,7 +67,11 @@ function renderMedia(slide, className, eager) {
 
 function renderSlide(slide, index, eager) {
   const layer = index < 3 ? ` data-layer="${index}"` : '';
-  return `<div class="gallery-slide"${layer}${index ? ' aria-hidden="true"' : ' data-current'}>
+  const backdrop = slide.backdrop === 'studio' ? ' gallery-backdrop-studio' : '';
+  const fitted = slide.fitFrame ? ' gallery-slide-fitted' : '';
+  const frame = slide.crop ?? slide;
+  const size = slide.fitFrame ? ` style="--slide-ratio:${frame.width / frame.height}"` : '';
+  return `<div class="gallery-slide${backdrop}${fitted}"${size}${layer}${index ? ' aria-hidden="true"' : ' data-current'}>
     ${renderMedia(slide, 'gallery-media', eager && index === 0)}
   </div>`;
 }

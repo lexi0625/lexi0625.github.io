@@ -53,3 +53,5 @@ In the editable portfolio, put the images under `lexi-showroom/src/assets/` and 
 Add more `slides` entries for a rotating image deck. Each slide uses the original image dimensions. The optional `fill`, `focus`, and `crop: { left, top, width, height }` fields control how it fits. The MIT license covers the files in this component kit. Portfolio images and case studies have their own rights.
 
 For a portrait slide with a plain backdrop, `extendEdges: 16` stretches the outer 16 image pixels into the side margins. The centered image retains its proportions.
+
+Use `fitFrame: true` to size an individual deck card to the image or its defined crop. Use `backdrop: 'studio'` for a neutral gray background behind a transparent render.

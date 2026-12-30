@@ -94,11 +94,27 @@ html[lang=zh-CN] :where(.project-sheet) .sheet-story > p:not(.small-label) { lin
   transform: translate(-7%, 0) rotate(-4deg) scale(.98);
 }
 :where(.project-sheet) .gallery-slide[data-layer="0"] { z-index: 3; transform: none; }
+:where(.project-sheet) .gallery-slide-fitted {
+  width: min(100cqw, calc(100cqh * var(--slide-ratio)));
+  height: min(100cqh, calc(100cqw / var(--slide-ratio)));
+  margin: auto;
+}
+:where(.project-sheet) .gallery-backdrop-studio {
+  background: radial-gradient(ellipse at 58% 96%, #e0e0e0, transparent 61%),
+    linear-gradient(150deg, #d9d9d9, #ccc 48%, #dedede);
+}
 :where(.project-sheet) .gallery-media {
   overflow: hidden;
   position: relative;
   width: min(96%, calc(96cqh * var(--media-ratio)));
   aspect-ratio: var(--media-ratio);
+}
+:where(.project-sheet) .gallery-backdrop-studio .gallery-media:not(.gallery-media-fill) {
+  width: min(100%, calc(100cqh * var(--media-ratio)));
+}
+:where(.project-sheet) .gallery-slide-fitted .gallery-media {
+  width: 100%;
+  height: 100%;
 }
 :where(.project-sheet) .gallery-media-fill {
   width: 100%;
