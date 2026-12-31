@@ -27,6 +27,9 @@
 .qualities-map {
   --orbit-unit: min(.32cqw, 1.65px);
   --orbit-height: calc(250 * var(--orbit-unit));
+  --orbit-vertical-scale: 1;
+  --wire-start: calc(1 / 3);
+  --wire-length: calc(1 / 3);
   position: relative;
   display: grid;
   grid-template-rows: var(--orbit-height) auto;
@@ -50,9 +53,10 @@
   /* Project each spoke around the vertical axis while its latitude stays fixed. */
   --angle: calc(var(--phase) + var(--qualities-angle));
   --x: calc(var(--radius) * sin(var(--angle)));
+  --y: calc(var(--latitude) * var(--orbit-vertical-scale));
   --depth: cos(var(--angle));
   --dx: calc(var(--x) * var(--orbit-unit));
-  --dy: calc(var(--latitude) * var(--orbit-unit));
+  --dy: calc(var(--y) * var(--orbit-unit));
 }
 
 .qualities-hub,
@@ -128,10 +132,10 @@
   background: currentColor;
   opacity: calc(.5 + .14 * var(--depth));
   transform-origin: left center;
-  /* Draw only the middle third, leaving open space at both text ends. */
-  transform: translate(calc(var(--dx) / 3), calc(var(--dy) / 3))
-    rotate(atan2(var(--latitude), var(--x)))
-    scaleX(calc(hypot(var(--x), var(--latitude)) / 3));
+  /* Leave enough room between the line and the text at both ends. */
+  transform: translate(calc(var(--dx) * var(--wire-start)), calc(var(--dy) * var(--wire-start)))
+    rotate(atan2(var(--y), var(--x)))
+    scaleX(calc(hypot(var(--x), var(--y)) * var(--wire-length)));
   pointer-events: none;
 }
 

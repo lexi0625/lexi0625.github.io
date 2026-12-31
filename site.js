@@ -15,6 +15,7 @@ function setLanguage(language) {
   });
   const title = document.title.split(' · ')[0];
   if (title === 'Selected work' || title === '精选项目') document.title = `${lang === 'zh' ? '精选项目' : 'Selected work'} · lexi's showroom`;
+  if (title === 'All Projects' || title === '全部项目') document.title = `${lang === 'zh' ? '全部项目' : 'All Projects'} · lexi's showroom`;
   try { localStorage.setItem('lexi-language',lang); } catch {}
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);

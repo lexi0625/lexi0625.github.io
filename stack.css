@@ -399,13 +399,17 @@ html[lang=zh-CN] .intro-description { line-height: 1.9; letter-spacing: 0; }
 .showroom-header .languages { gap: 12px; }
 .showroom-header .main-nav a { padding-block: 12px; }
 @media (max-width: 720px) {
-  .showroom-header { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-block: 16px; }
+  .showroom-header { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; padding-block: 16px; }
+  .showroom-header .home-tagline { white-space: normal; }
+  .showroom-header .main-nav { display: flex; }
+  .showroom-header .main-nav a:not(.all-projects-link) { display: none; }
+  .showroom-header .all-projects-link { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
   .showroom-header .languages { gap: 8px; }
   .header-tools { gap: 4px; }
 }
 @media (max-width: 360px) {
   .showroom-header .languages { gap: 2px; }
-  .showroom-header { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding-inline: 12px; }
+  .showroom-header { gap: 6px; padding-inline: 12px; }
   .showroom-header .home-tagline { font-size: 10px; letter-spacing: .02em; white-space: normal; }
   .header-tools { gap: 0; }
   .site-header:not(.showroom-header):has(.cv-link) { gap: 8px; }
