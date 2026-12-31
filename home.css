@@ -7,6 +7,7 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
   --rule: oklch(.25 .013 155 / .16);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --deck-edge: clamp(10px, 2.2vw, 34px);
+  --deck-max-width: 1360px;
   --deck-stagger: clamp(8px, 1.4vw, 24px);
   --deck-headroom: 10px;
   --deck-footroom: 16px;
@@ -165,6 +166,11 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
   .work-bubble::before { inset: 47% auto auto -8px; }
   .work-bubble::after { inset: 57% auto auto -17px; }
 }
+.home .project-stack {
+  --deck-side: max(var(--deck-edge), calc((100% - var(--deck-max-width)) / 2));
+}
+html:not(.deck-ready) .home .project-stack { padding-inline: var(--deck-side); }
+
 /* A stationary hit area wraps the lifting visual surface. */
 .home .project-sheet {
   --muted: oklch(.33 .015 155);
@@ -207,7 +213,7 @@ html.deck-ready { scroll-behavior: auto; }
 }
 .deck-showing-work .home .welcome { opacity: 0; visibility: hidden; }
 .deck-ready .home .project-sheet {
-  inset-inline: calc(var(--deck-edge) + var(--sheet-depth) * var(--deck-stagger));
+  inset-inline: calc(var(--deck-side) + var(--sheet-depth) * var(--deck-stagger));
   height: calc(var(--stage-height) - (var(--sheet-count, 3) - 1) * var(--tab-step) - var(--deck-headroom) - var(--deck-footroom) - var(--deck-gap));
   padding: 0;
   overflow: visible;
@@ -257,7 +263,7 @@ html.deck-ready { scroll-behavior: auto; }
 }
 /* Short viewports use normal document flow, with every word reachable. */
 .deck-flow .home .welcome-main { padding-block: var(--welcome-top-space, 44px) 44px; }
-.deck-flow .home .project-stack { display: grid; gap: 16px; padding-inline: var(--deck-edge); }
+.deck-flow .home .project-stack { display: grid; gap: 16px; }
 .deck-flow .home .project-sheet { position: relative; top: auto; min-height: 0; }
 .deck-flow .home .sheet-heading { margin-bottom: 24px; }
 .deck-flow .home .sheet-footer:not(.deck-end) { display: none; }
