@@ -21,6 +21,49 @@ html:has(> body.home) { --paper: var(--showroom-backdrop); }
 }
 .home > .showroom-header, .home .welcome { background-color: transparent; }
 .home > .showroom-header { --nav-muted: var(--muted); }
+.home .footer-label { grid-area: 1 / 1; }
+.home .footer-about { grid-area: 2 / 2; }
+.home .footer-about p { margin-bottom: 0; }
+.home .footer-end { margin-top: 0; }
+
+.footer-contact {
+  grid-area: 2 / 1;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.footer-contact h2 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.footer-contact ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-contact a {
+  display: inline-block;
+  min-height: 36px;
+  padding-block: 7px;
+  color: color-mix(in oklab, var(--muted) 82%, var(--paper));
+  font-size: .875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.footer-contact a:hover { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .home .footer-label { margin-bottom: 8px; }
+  .home .qualities { margin-bottom: 24px; }
+  .footer-contact { margin-top: 28px; padding-top: 0; }
+  .home .footer-end { margin-top: 32px; }
+}
+
 .home .welcome-main { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
 .home .welcome-intro { width: 100%; max-width: 62ch; justify-self: center; padding: 0; text-align: center; }
 .home .welcome .intro-name { margin: 0 0 14px; color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.5; letter-spacing: .01em; }

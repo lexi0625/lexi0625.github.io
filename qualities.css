@@ -1,0 +1,166 @@
+@property --qualities-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.qualities {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  width: min(100%, 650px);
+  margin-inline: auto;
+  text-align: center;
+  container-type: inline-size;
+}
+
+.qualities .sr-only,
+.qualities-option {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.qualities-map {
+  --orbit-unit: min(.32cqw, 1.65px);
+  --orbit-height: calc(250 * var(--orbit-unit));
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--orbit-height) auto;
+  isolation: isolate;
+  font-size: clamp(.6875rem, 2.55cqw, .875rem);
+  line-height: 1.2;
+  animation: qualities-revolve 16.7s linear infinite paused;
+}
+
+.qualities-map[data-in-view]:not(:has(input:checked.qualities-pause, input:focus-visible)) {
+  animation-play-state: running;
+}
+
+@keyframes qualities-revolve {
+  from { --qualities-angle: 0deg; }
+  to { --qualities-angle: 360deg; }
+}
+
+.qualities-branch {
+  display: contents;
+  /* Project each spoke around the vertical axis while its latitude stays fixed. */
+  --angle: calc(var(--phase) + var(--qualities-angle));
+  --x: calc(var(--radius) * sin(var(--angle)));
+  --depth: cos(var(--angle));
+  --dx: calc(var(--x) * var(--orbit-unit));
+  --dy: calc(var(--latitude) * var(--orbit-unit));
+}
+
+.qualities-hub,
+.qualities-branch :is(input, label),
+.qualities-wire {
+  position: absolute;
+  top: calc(var(--orbit-height) / 2);
+  left: 50%;
+}
+
+.qualities-pause {
+  top: calc(var(--orbit-height) / 2);
+  left: 50%;
+}
+
+.qualities-hub,
+.qualities-branch label {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px;
+  place-content: center;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.qualities-hub {
+  z-index: 250;
+  translate: -50% -50%;
+  font-weight: 600;
+}
+
+.qualities-branch :is(input, label) {
+  translate: calc(var(--dx) - 50%) calc(var(--dy) - 50%);
+}
+
+.qualities-branch label {
+  z-index: calc(120 + 100 * var(--depth));
+  opacity: calc(.87 + .13 * var(--depth));
+}
+
+.qualities-branch label > span {
+  position: relative;
+  isolation: isolate;
+  padding: .08em .22em;
+}
+
+.qualities-branch label > span::before {
+  position: absolute;
+  z-index: -1;
+  inset: .02em .1em;
+  border-radius: .28em;
+  background: rgb(255 255 255 / .62);
+  filter: blur(4px);
+  pointer-events: none;
+  content: '';
+}
+
+.qualities-option:checked + label {
+  font-weight: 600;
+  opacity: 1;
+}
+
+.qualities-map input:focus-visible + label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .25em;
+}
+
+.qualities-wire {
+  width: var(--orbit-unit);
+  height: 1px;
+  background: currentColor;
+  opacity: calc(.5 + .14 * var(--depth));
+  transform-origin: left center;
+  /* Draw only the middle third, leaving open space at both text ends. */
+  transform: translate(calc(var(--dx) / 3), calc(var(--dy) / 3))
+    rotate(atan2(var(--latitude), var(--x)))
+    scaleX(calc(hypot(var(--x), var(--latitude)) / 3));
+  pointer-events: none;
+}
+
+.qualities-detail {
+  grid-area: 2 / 1;
+  justify-self: center;
+  max-width: 54ch;
+  margin: 0 auto;
+  color: var(--muted);
+  visibility: hidden;
+  font-size: .875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.qualities-map:not(:has(.qualities-option:checked)) .qualities-detail { display: none; }
+.qualities-option:checked ~ .qualities-detail { visibility: visible; }
+
+@media (hover: hover) and (pointer: fine) {
+  .qualities-map label:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qualities-map { animation: none; }
+  .qualities-pause,
+  .qualities-hub .sr-only { display: none; }
+  .qualities-hub { pointer-events: none; }
+  .qualities-branch label { opacity: 1; }
+}

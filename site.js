@@ -26,3 +26,10 @@ function setLanguage(language) {
 setLanguage(document.documentElement.lang === 'zh-CN' ? 'zh' : 'en');
 languageButtons.forEach(button => button.addEventListener('click',()=>setLanguage(button.dataset.language)));
 
+const qualitiesMap = document.querySelector('.qualities-map');
+if (qualitiesMap && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    qualitiesMap.toggleAttribute('data-in-view', entry.isIntersecting);
+  }).observe(qualitiesMap);
+}
+
